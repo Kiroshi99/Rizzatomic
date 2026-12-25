@@ -3,66 +3,249 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rizz Scanner™</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Rizz Scanner • Rose Surprise</title>
+  <meta name="theme-color" content="#270513">
+  <style>*{box-sizing:border-box}
+:root{--ink:#482133;--rose:#ad244c;--muted:#795565;--line:#ecc9c9;--paper:#fff8f2}
+body{margin:0;background:#ffc3d3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.page-shell{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:88px 18px}
+.quiz-card,.date-modal-card{position:relative;width:min(100%,490px);padding:42px 46px 38px;background:linear-gradient(150deg,#fffdf7,#fff6f7);box-shadow:0 24px 70px #ac154f33,0 4px 12px #32142b24;border-radius:28px;text-align:center}
+.quiz-card:before,.date-modal-card:before{content:"";position:absolute;inset:9px;border:1.5px dashed #ed98ac;border-radius:20px;pointer-events:none}
+.brand,.eyebrow{font:700 11px/1.4 system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);display:flex;align-items:center;justify-content:center;gap:13px}
+.brand:before,.brand:after{content:"";width:38px;height:1px;background:#db929e}
+.screen,.date-modal{display:none}
+.screen.active{display:block;animation:enter .42s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+h1,h2,p{margin:0}
+h1,h2,.score-circle{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em;line-height:1.08}
+h1{font-size:clamp(47px,5vw,69px)}
+em{color:var(--rose)}
+h2{font-size:clamp(30px,3vw,39px);text-wrap:balance;overflow-wrap:anywhere}
+.letter{display:block;width:132px;margin:19px auto 4px;filter:drop-shadow(0 6px 5px #b822461c)}
+.intro-text,.booking-intro,.extra-message,#loading-message{color:var(--muted);text-wrap:pretty;margin:14px auto 24px;font-size:16px;line-height:1.55}
+.intro-text{max-width:316px;text-wrap:balance}
+label{display:block;text-align:left;font-weight:600;font-size:14px;margin-bottom:7px}
+input,textarea,button,.fate-link{font:inherit;border-radius:15px;min-width:0}
+input,textarea{display:block;width:100%;background:#fffdfb;padding:13px 15px;border:1px solid #deb9bf;color:var(--ink);min-height:51px}
+input::placeholder,textarea::placeholder{color:#967583}
+:focus-visible{outline:3px solid #ad244c80;outline-offset:3px}
+button,.fate-link{cursor:pointer;border:0;font-weight:600;transition:transform .2s,filter .2s}
+.main-btn,.answer-btn,.fate-link{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:linear-gradient(115deg,#cb3556,#a61b49);box-shadow:0 6px 15px #b3204633;color:white;min-height:54px;padding:12px;text-decoration:none}
+.main-btn{margin-top:15px}
+.main-btn span{font:24px/1 Georgia}
+@media(hover:hover){button:hover,.fate-link:hover{transform:translateY(-2px);filter:brightness(1.08)}}
+button:active,.fate-link:active{transform:scale(.97)}
+.data-note,.redirect-message,.timezone-note,.tiny-text{color:var(--muted);font-size:12px;margin:18px auto 0;text-wrap:balance}
+.error-text:not(:empty){font-size:14px;color:#a0103a;margin-top:10px}
+.top-row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:32px}
+#score-preview{color:var(--rose)}
+.progress-track,.loading-bar{margin-top:10px;background:#f3dada;border-radius:10px;overflow:hidden}
+.progress-fill,#loading-fill{height:6px;background:linear-gradient(90deg,#ff9798,#bd2353);transition:width .35s;border-radius:10px}
+.question-emoji{font-size:51px;margin:28px auto 15px}
+#question-text{min-height:4.4em;display:grid;align-items:center}
+.answer-buttons,.booking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.no-btn{background:#fffcfa;color:var(--rose);border:1px solid #d597a3;box-shadow:none}
+.tiny-text{font:italic 18px Georgia}
+.scanner-core{font-size:80px;color:var(--rose);animation:beat .95s ease infinite;margin:36px auto 15px}
+@keyframes beat{40%{transform:scale(1.16)}}
+.result-screen .eyebrow{margin:22px auto 8px}
+.score-circle{font-size:74px;color:var(--rose);margin:8px auto 16px}
+.score-circle small{font-size:28px}
+.result-message{font-weight:650;margin-top:18px}
+.restart-btn,.skip-booking-btn,.modal-close{background:none;color:var(--rose);padding:10px;margin-top:10px}
+.modal-open{overflow:hidden}
+.date-modal.show{position:fixed;inset:0;display:flex;padding:20px;overflow:auto;background:#260d25aa;backdrop-filter:blur(8px)}
+.date-modal-card{margin:auto;width:min(100%,470px);animation:enter .35s ease}
+.modal-close{position:absolute;right:14px;top:5px;font-size:25px;line-height:1}
+.date-modal-card h2{margin-top:15px}
+.date-field{min-width:0;margin-bottom:12px}
+textarea{resize:vertical}
+@media(max-width:540px), (max-height:740px){
+ .quiz-card{padding:32px 26px}
+ .letter{width:126px;margin:9px auto 0}
+ .intro-text{margin:9px auto 15px;font-size:15px}
+ .data-note{margin-top:13px}
+ .question-emoji{margin:12px auto 5px;font-size:40px}
+ .answer-buttons,.top-row{margin-top:18px}
+ #question-text{min-height:3.4em}
+}
+@media(max-width:530px){
+ .date-modal.show{padding:10px}
+ .date-modal-card{padding:36px 23px 20px}
+ .booking-fields{grid-template-columns:1fr;gap:0;margin-top:12px}
+ .booking-intro{margin-bottom:14px}
+}
+:root{--rose:#c20b3e;--ink:#690e2b}
+.scene{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at center,#ffeced88,transparent 73%),repeating-linear-gradient(90deg,#fff2ee26 0 28px,transparent 28px 56px),linear-gradient(145deg,#ffcad7,#ff9ab5)}
+.scene i{position:absolute;left:var(--left);top:var(--top);color:var(--red);font:normal var(--size)/1 Georgia,serif;animation:rise var(--duration) linear infinite var(--delay);opacity:.56}
+@keyframes rise{
+ 0%{translate:0 calc(110vh - var(--top));rotate:-18deg}
+ 33%{translate:24px calc(69vh - var(--top));rotate:16deg}
+ 67%{translate:-26px calc(24vh - var(--top));rotate:-12deg}
+ 100%{translate:6px calc(-18vh - var(--top));rotate:20deg}
+}
+.roses{position:absolute;width:clamp(95px,22vw,178px);pointer-events:none;filter:drop-shadow(0 6px 5px #9c183b32)}
+.roses.top{left:-16%;top:-69px;transform:rotate(-8deg)}
+.roses.bottom{right:-16%;bottom:-68px;transform:rotate(171deg)}
+.roses > use{transform-origin:42% 42%;animation:bloom 4.8s ease-in-out infinite alternate}
+.roses.bottom > use{animation-delay:-2.7s}
+@keyframes bloom{0%{transform:scale(.75) rotate(-9deg)}100%{transform:scale(1.04) rotate(5deg)}}
+.letter{width:167px;margin:15px auto 6px}
+.pulse{transform-origin:110px 65px;animation:beat 2.1s ease-in-out infinite}
+@keyframes beat{0%,36%,100%{transform:scale(1)}12%,26%{transform:scale(1.07)}20%{transform:scale(1.02)}}
+h1{font-size:clamp(34px,9vw,56px);color:var(--rose)}
+.brand:before,.brand:after{content:"♥";height:auto;width:auto;background:none;letter-spacing:0}
+.main-btn,.yes-btn,.fate-link{background:linear-gradient(#f32a55,#c7053a);box-shadow:inset 0 1px 2px #fff6,0 4px 0 #a20431,0 9px 18px #dc124536}
+.answer-buttons{align-items:stretch}
+.answer-btn{font-size:15px;line-height:1.3}
+.tiny-text{color:#eb2355}
+.pop{position:fixed;z-index:3;pointer-events:none;font:24px Georgia;color:#f01c50;animation:burst .74s both}
+@keyframes burst{from{opacity:0;transform:scale(.4)}25%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(24deg)}}
+#motion{position:fixed;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:1px solid #ff9db2;background:#fff7f5;color:var(--rose);z-index:1}
+.date-modal.show{z-index:5}
+.paused *{animation-play-state:paused!important}
+.paused .screen.active{animation:none}
+@media(max-width:680px){
+ .page-shell{padding:78px 16px}
+ .roses{width:112px}
+ .roses.top{left:-26px;top:-44px}
+ .roses.bottom{right:-20px;bottom:-46px}
+ .brand{letter-spacing:.15em;gap:7px}
+ .letter{width:124px}
+ .quiz-card{padding:36px 25px}
+ .data-note{padding:0 12px}
+ .answer-buttons{gap:9px}
+ .answer-btn{padding:10px 6px}
+}
+@media(max-width:380px){.roses{width:90px}.answer-buttons{grid-template-columns:1fr}.brand{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#motion,.pop{display:none}}
+
+#surprise{display:none}
+.revealing{background:#270513}
+.revealing .page-shell,.revealing .scene{display:none}
+.revealing #motion{background:#451027;color:#ffe7d9;border-color:#89374e}
+.revealing #surprise{display:grid;place-items:center;min-height:100vh;min-height:100svh;color:#fff3df;text-align:center;background:radial-gradient(ellipse at 50% 39%,#49092000 24%,#15010b 100%)}
+.gift{width:100%;padding:32px 10px;display:grid;justify-items:center;align-items:center}
+.dedication{font:600 clamp(9px,2.5vw,12px) system-ui;text-transform:uppercase;letter-spacing:.21em;color:#ffc3b4}
+#bloom{display:block;width:min(96vw,60vh,680px);height:auto;max-width:100%}
+#for-you{font:italic clamp(31px,5.6vh,62px)/1.12 Georgia,serif;color:#ffdfd5;max-width:90vw;overflow-wrap:anywhere;letter-spacing:-.035em}
+.gift-actions{display:flex;align-items:center;gap:12px;margin-top:24px}
+.gift-actions button{border-radius:40px;height:49px;background:#ffdbd6;color:#6f0a2b;padding:0 28px}
+.gift-actions #again{font-size:25px;width:49px;padding:0;color:#ffd4cc;background:transparent;border:1px solid #ffbeb790}
+@media(max-width:540px){.gift{padding-top:64px}.dedication{letter-spacing:.12em}}
+@media(max-height:750px){#bloom{width:min(94vw,54vh)}}
+[hidden]{display:none!important}
+</style>
 </head>
 
-<body>
+<body class="revealing">
+  <section id="surprise" aria-label="A rose for you">
+    <div class="gift">
+      <p class="dedication">♡ &nbsp; A little something for you &nbsp; ♡</p>
+      <canvas id="bloom" width="720" height="800" role="img" aria-label="A red rose grows and blooms in a shower of hearts."></canvas>
+      <h2 id="for-you" aria-live="polite">Just a little hello.</h2>
+      <div class="gift-actions">
+        <button id="again" aria-label="Replay rose animation">↻</button>
+        <button id="continue">Start the quiz →</button>
+      </div>
+    </div>
+  </section>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="petal" x2="0.4" y2="1">
+        <stop stop-color="#ff8b98"/><stop offset=".32" stop-color="#fc304f"/><stop offset="1" stop-color="#aa002d"/>
+      </linearGradient>
+      <linearGradient id="leaf" x2="1" y2="1">
+        <stop stop-color="#6e996a"/><stop offset="1" stop-color="#193f39"/>
+      </linearGradient>
+      <g id="sprig">
+        <path fill="url(#leaf)" d="M0 0Q12-42 60-30Q44 9 0 0"/>
+        <path fill="none" stroke="#c7d48d" stroke-width="1.4" d="M0 0Q21-15 51-27"/>
+      </g>
+      <g id="bud">
+        <circle r="33" fill="#a90031"/>
+        <path fill="url(#petal)" d="M-32 12Q-53-24-25-30Q-3-51 19-32Q47-30 35 4Q25-25-2-21Q-32-19-32 12"/>
+        <path fill="url(#petal)" d="M-20-7C-15-36 29-27 21 2Q17-15-1-13Q-19-10-5 2Q-12 6-20-7"/>
+        <path fill="#ff697a" d="M-8-5Q5-18 13-5Q14 4 1 6Q13-4 3-6Z"/>
+        <path fill="url(#petal)" d="M-29-19Q-16 13 15 9Q-11 36-33 13Q-43-1-29-19"/>
+        <path fill="url(#petal)" d="M-20 20Q22 9 27-21Q52 7 25 27Q4 42-20 20"/>
+        <path fill="url(#petal)" d="M-40 5Q-20 30 24 29Q-3 53-26 34Q-43 26-40 5"/>
+      </g>
+      <g id="bouquet">
+        <use href="#sprig" transform="translate(75 69) rotate(137)"/>
+        <use href="#sprig" transform="translate(70 65) rotate(107) scale(1.3)"/>
+        <use href="#sprig" transform="translate(70 60) rotate(-13) scale(1.4)"/>
+        <use href="#sprig" transform="translate(88 59) rotate(31)"/>
+        <use href="#sprig" transform="translate(65 58) rotate(-80) scale(.85)"/>
+        <use href="#bud" transform="translate(110 52) scale(.59) rotate(28)"/>
+        <use href="#bud" transform="translate(48 99) scale(.62) rotate(-27)"/>
+        <use href="#bud" transform="translate(61 58) rotate(-26)"/>
+      </g>
+    </defs>
+  </svg>
+  <div class="scene" aria-hidden="true"></div>
+  <button id="motion" aria-pressed="false" aria-label="Pause animations">Ⅱ</button>
   <main class="page-shell">
     <section class="quiz-card">
-      <div class="sparkle sparkle-one">✦</div>
-      <div class="sparkle sparkle-two">♡</div>
-      <div class="sparkle sparkle-three">✧</div>
-
-      <div class="brand">
-        <span>RIZZ</span> SCANNER™
-      </div>
-
+      <svg class="roses top" viewBox="0 0 156 148" aria-hidden="true"><use href="#bouquet"/></svg>
+      <svg class="roses bottom" viewBox="0 0 156 148" aria-hidden="true"><use href="#bouquet"/></svg>
+      <div class="brand">Rizz Scanner</div>
       <div id="intro-screen" class="screen active">
-        <p class="eyebrow">PERSONALITY TEST DETECTED</p>
-
-        <h1>Hey cutie™ <span>😏✨</span></h1>
-
-        <p class="intro-text">
-          Let's see how much score you get on the
-          <strong>Waifu Scale™</strong>.
-        </p>
+        <svg class="letter" viewBox="0 0 220 126" aria-hidden="true">
+          <defs>
+            <radialGradient id="ruby" cx=".36" cy=".18" r=".83">
+              <stop stop-color="#ff97ab"/><stop offset=".43" stop-color="#ff355c"/>
+              <stop offset=".8" stop-color="#e9083c"/><stop offset="1" stop-color="#af0025"/>
+            </radialGradient>
+            <path id="wing" stroke="#ea899d" stroke-width="2" fill="#fffdfa" d="M69 57Q35 55 9 28Q2 54 29 63L17 62Q21 78 47 79L35 82Q51 97 79 77Z"/>
+          </defs>
+          <use href="#wing"/><use href="#wing" transform="translate(220 0) scale(-1 1)"/>
+          <g class="pulse">
+            <path fill="url(#ruby)" d="M110 116C97 108 48 79 53 41C57 9 94 3 110 30C129 2 167 11 168 45C169 76 131 105 110 116"/>
+            <path d="M66 45Q70 25 87 27" stroke="#fff" stroke-opacity=".87" stroke-linecap="round" stroke-width="7" fill="none"/>
+            <circle cx="66" cy="57" r="3" fill="white"/>
+          </g>
+          <path fill="#ef9546" d="M44 4Q45 17 55 18Q45 19 44 32Q43 19 33 18Q43 17 44 4M171 83Q172 98 185 99Q172 100 171 115Q170 100 157 99Q170 98 171 83"/>
+        </svg>
+        <h1>Hey <em>there!</em></h1>
+        <p class="intro-text">I’m Clarence. Fancy a quick icebreaker? Eight questions, just for fun.</p>
 
         <div class="name-box">
-          <label for="name-input">💬 What's your name?</label>
+          <label for="name-input">What should I call you?</label>
 
           <input
             id="name-input"
             type="text"
             maxlength="24"
-            placeholder="Type your name..."
+            placeholder="Name or nickname"
             autocomplete="name"
           />
         </div>
 
         <button id="start-btn" class="main-btn">
-          Start the test <span>→</span>
+          Ask away <span>→</span>
         </button>
 
-        <p id="name-error" class="error-text"></p>
+        <p id="name-error" role="alert" class="error-text"></p>
 
+        <button class="restart-btn" id="replay-intro">↻ Replay the rose</button>
         <p class="data-note">
-          ✨ Your result is waiting…
+          I’ll see your name, answers and any date details you share when you finish.
         </p>
       </div>
 
       <div id="question-screen" class="screen">
         <div class="top-row">
           <span id="question-count">Question 1 of 8</span>
-          <span id="score-preview">Rizz points: 0</span>
+          <span id="score-preview"></span>
         </div>
 
         <div class="progress-track">
           <div id="progress-fill" class="progress-fill"></div>
         </div>
 
-        <p id="question-emoji" class="question-emoji">💘</p>
-        <h2 id="question-text">Are you in a relationship?</h2>
+        <p id="question-emoji" class="question-emoji">👀</p>
+        <h2 id="question-text" aria-live="polite">Are you in a relationship at the moment?</h2>
 
         <div class="answer-buttons">
           <button class="answer-btn yes-btn" data-answer="yes">
@@ -77,34 +260,16 @@
         </div>
 
         <p class="tiny-text">
-          Answer honestly... the scanner knows 👀
+          ♥
         </p>
       </div>
 
-      <div id="loading-screen" class="screen loading-screen">
-        <div class="scanner-wrap">
-          <div class="scanner-orbit orbit-one"></div>
-          <div class="scanner-orbit orbit-two"></div>
-          <div class="scanner-core">💗</div>
-        </div>
-
-        <h2>Calculating Rizz score...</h2>
-
-        <p id="loading-message">
-          Checking playlist taste...
-        </p>
-
-        <div class="loading-bar">
-          <div id="loading-fill"></div>
-        </div>
-      </div>
-
-      <div id="result-screen" class="screen result-screen">
-        <p class="eyebrow">🤖 FINAL VERDICT</p>
+      <div id="result-screen" class="screen result-screen" aria-live="polite">
+        <p class="eyebrow">Your result</p>
 
         <div class="score-circle">
           <span id="final-score">0</span>
-          <small>/10</small>
+          <small>/12</small>
         </div>
 
         <h2 id="result-name">Your Rizz rating is:</h2>
@@ -112,27 +277,17 @@
         <p id="result-message" class="result-message"></p>
         <p id="extra-message" class="extra-message"></p>
 
-        <a
-          id="fate-link"
-          class="fate-link"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Watch your fate unfold 💘
-        </a>
-
-        <p id="redirect-message" class="redirect-message"></p>
+        <button class="restart-btn" id="replay-result">Open a little surprise</button>
 
         <button id="restart-btn" class="restart-btn">
-          Try again ↻
+          Play again ↻
         </button>
       </div>
     </section>
   </main>
 
   <div id="date-modal" class="date-modal" aria-hidden="true">
-    <section class="date-modal-card" role="dialog" aria-modal="true">
+    <section class="date-modal-card" role="dialog" aria-label="Plan a date" aria-modal="true">
       <button
         id="close-booking-btn"
         class="modal-close"
@@ -142,34 +297,34 @@
         ×
       </button>
 
-      <p class="eyebrow">💘 DATE REQUEST UNLOCKED</p>
+      <p class="eyebrow">No rush</p>
 
-      <h2>Pick a time that suits you</h2>
+      <h2>Got a day in mind?</h2>
 
       <p class="booking-intro">
-        You said yes, so now pick your preferred date and time 😏
+        You can suggest a time or leave it for later.
       </p>
 
       <form id="booking-form">
         <div class="booking-fields">
           <div class="date-field">
-            <label for="date-input">🗓️ Preferred date</label>
+            <label for="date-input">Date</label>
             <input id="date-input" type="date" required />
           </div>
 
           <div class="date-field">
-            <label for="time-input">🕒 Preferred time</label>
+            <label for="time-input">Time</label>
             <input id="time-input" type="time" required />
           </div>
         </div>
 
         <div class="date-field">
-          <label for="note-input">💬 Optional date idea</label>
+          <label for="note-input">Anything in mind? (optional)</label>
 
           <textarea
             id="note-input"
             maxlength="120"
-            placeholder="Coffee, food, arcade, beach walk..."
+            placeholder="Any favourite ice cream spots?"
           ></textarea>
         </div>
 
@@ -177,10 +332,10 @@
           Times are set as Melbourne time.
         </p>
 
-        <p id="booking-error" class="error-text"></p>
+        <p id="booking-error" role="alert" class="error-text"></p>
 
         <button type="submit" class="main-btn">
-          Open Google Calendar 💗
+          Open Google Calendar →
         </button>
 
         <button
@@ -194,6 +349,728 @@
     </section>
   </div>
 
-  <script src="script.js"></script>
+  <script>const YOUR_BOOKING_EMAIL = "banbangaming01@gmail.com";
+
+const API_URL =
+  "https://icy-cherry-1d53treats-api.clarencecreations.workers.dev/answers";
+
+const introScreen = document.getElementById("intro-screen");
+const questionScreen = document.getElementById("question-screen");
+const resultScreen = document.getElementById("result-screen");
+
+const nameInput = document.getElementById("name-input");
+const nameError = document.getElementById("name-error");
+const startBtn = document.getElementById("start-btn");
+const restartBtn = document.getElementById("restart-btn");
+
+const questionCount = document.getElementById("question-count");
+const scorePreview = document.getElementById("score-preview");
+const progressFill = document.getElementById("progress-fill");
+const questionEmoji = document.getElementById("question-emoji");
+const questionText = document.getElementById("question-text");
+const answerButtons = document.querySelectorAll(".answer-btn");
+
+
+const finalScore = document.getElementById("final-score");
+const resultName = document.getElementById("result-name");
+const resultMessage = document.getElementById("result-message");
+const extraMessage = document.getElementById("extra-message");
+
+
+/* Optional — works even if this does not exist in your HTML */
+const saveStatus = document.getElementById("save-status");
+
+const dateModal = document.getElementById("date-modal");
+const bookingForm = document.getElementById("booking-form");
+const dateInput = document.getElementById("date-input");
+const timeInput = document.getElementById("time-input");
+const noteInput = document.getElementById("note-input");
+const bookingError = document.getElementById("booking-error");
+const closeBookingBtn = document.getElementById("close-booking-btn");
+const skipBookingBtn = document.getElementById("skip-booking-btn");
+
+let currentQuestion = 0;
+let score = 0;
+let playerName = "";
+let answers = [];
+let bookingDetails = null;
+
+let answerLocked = false;
+let quizFinished = false;
+let dateAnswerYes = false;
+let bookingConfirmed = false;
+let submissionSaved = false;
+let submissionPromise = null;
+
+
+const questions = [
+  {
+    emoji: "👀",
+    text: "Are you in a relationship at the moment?",
+    labels: ["I am", "I’m single"],
+    yes: -3,
+    no: 2
+  },
+  {
+    emoji: "🙏",
+    text: "Dinner’s on the table. Do you say grace before you eat?",
+    labels: ["I do", "Not usually"],
+    yes: 1,
+    no: 0
+  },
+  {
+    emoji: "🎸",
+    text: "Is playing guitar a plus in your book?",
+    labels: ["Definitely", "Not my thing"],
+    yes: 1,
+    no: 0
+  },
+  {
+    emoji: "💻",
+    text: "Is building a quiz to say hi a bit cute?",
+    labels: ["Okay, yes", "A hi would do"],
+    yes: 1,
+    no: 0
+  },
+  {
+    emoji: "📏",
+    text: "Is 5′10″ or taller usually your type?",
+    labels: ["Sure is", "Not really"],
+    yes: 1,
+    no: 0
+  },
+  {
+    emoji: "🍳",
+    text: "Does knowing how to cook earn a guy extra points?",
+    labels: ["Absolutely", "Not really"],
+    yes: 2,
+    no: 0
+  },
+  {
+    emoji: "💋",
+    text: "Forehead kisses in movies. Cute or cheesy?",
+    labels: ["Cute", "Cheesy"],
+    yes: 1,
+    no: 0
+  },
+  {
+    emoji: "🌹",
+    text: "Keen to grab an ice cream sometime?",
+    labels: ["Yeah, sounds good", "No thanks"],
+    yes: 3,
+    no: -2
+  }
+];
+
+function showScreen(screenToShow) {
+  const screens = [
+    introScreen,
+    questionScreen,
+    resultScreen
+  ];
+
+  screens.forEach((screen) => {
+    screen.classList.remove("active");
+  });
+
+  screenToShow.classList.add("active");
+}
+
+function displayQuestion() {
+  const question = questions[currentQuestion];
+
+  questionCount.textContent =
+    `Question ${currentQuestion + 1} of ${questions.length}`;
+
+  scorePreview.textContent = "";
+  questionEmoji.textContent = question.emoji;
+  questionText.textContent = question.text;
+  answerButtons.forEach(button => {
+    button.textContent = question.labels[button.dataset.answer === "yes" ? 0 : 1];
+  });
+  if (!document.body.classList.contains("paused") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const el of [questionEmoji, questionText]) {
+      el.animate?.([{opacity: 0, transform: "translateY(7px)"}, {opacity: 1, transform: "none"}], {duration: 300});
+    }
+  }
+
+  const progress = ((currentQuestion + 1) / questions.length) * 100;
+  progressFill.style.width = `${progress}%`;
+}
+
+function setSaveStatus(message = "", state = "") {
+  if (!saveStatus) {
+    return;
+  }
+
+  saveStatus.textContent = message;
+  saveStatus.className = "save-status";
+
+  if (state) {
+    saveStatus.classList.add(state);
+  }
+}
+
+function startQuiz() {
+  const typedName = nameInput.value.trim();
+
+  if (!typedName) {
+    nameError.textContent = "Oi, enter your name first 😭";
+    nameInput.focus();
+    return;
+  }
+
+
+  playerName = typedName;
+  score = 0;
+  currentQuestion = 0;
+  answers = [];
+  bookingDetails = null;
+
+  answerLocked = false;
+  quizFinished = false;
+  dateAnswerYes = false;
+  bookingConfirmed = false;
+  submissionSaved = false;
+  submissionPromise = null;
+
+  nameError.textContent = "";
+  setSaveStatus();
+
+  showScreen(questionScreen);
+  displayQuestion();
+}
+
+function answerQuestion(answer) {
+  if (answerLocked || quizFinished) {
+    return;
+  }
+
+  answerLocked = true;
+  if (answer === "yes" && !document.body.classList.contains("paused") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const rect = document.querySelector(".yes-btn").getBoundingClientRect();
+    for (let i = -2; i <= 2; i++) {
+      const heart = document.createElement("span");
+      heart.className = "pop";
+      heart.setAttribute("aria-hidden", "true");
+      heart.textContent = "♥";
+      heart.style.left = rect.left + rect.width / 2 + "px";
+      heart.style.top = rect.top + "px";
+      heart.style.setProperty("--x", i * 28 + "px");
+      heart.style.setProperty("--y", -95 + 14 * Math.abs(i) + "px");
+      document.body.append(heart);
+      setTimeout(() => heart.remove(), 800);
+    }
+  }
+
+  const question = questions[currentQuestion];
+
+  answers[currentQuestion] = answer;
+  score += question[answer];
+
+  const isLastQuestion = currentQuestion === questions.length - 1;
+
+  if (isLastQuestion && answer === "yes") {
+    dateAnswerYes = true;
+
+    setTimeout(() => {
+      answerLocked = false;
+      openBookingModal();
+    }, 180);
+
+    return;
+  }
+
+  if (isLastQuestion) {
+    setTimeout(() => {
+      answerLocked = false;
+      finishQuiz();
+    }, 180);
+
+    return;
+  }
+
+  setTimeout(() => {
+    currentQuestion++;
+    answerLocked = false;
+    displayQuestion();
+  }, 180);
+}
+
+async function saveQuizSubmission() {
+  if (submissionSaved) {
+    return true;
+  }
+
+  if (submissionPromise) {
+    return submissionPromise;
+  }
+
+  setSaveStatus("Saving your response...", "saving");
+
+  const payload = {
+    name: playerName,
+    score,
+    answers,
+    wantedDate: dateAnswerYes,
+    preferredDate: bookingDetails?.preferredDate || "",
+    preferredTime: bookingDetails?.preferredTime || "",
+    note: bookingDetails?.dateIdea || ""
+  };
+
+  submissionPromise = fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload),
+    keepalive: true
+  })
+    .then(async (response) => {
+      if (!response.ok) {
+        throw new Error(`Save failed: ${response.status}`);
+      }
+
+      submissionSaved = true;
+      setSaveStatus("Response saved privately 💗", "saved");
+      return true;
+    })
+    .catch((error) => {
+      console.error("Could not save quiz submission:", error);
+      setSaveStatus("Could not save this response.", "error");
+      return false;
+    })
+    .finally(() => {
+      submissionPromise = null;
+    });
+
+  return submissionPromise;
+}
+
+function finishQuiz() {
+  if (quizFinished) {
+    return;
+  }
+
+  quizFinished = true;
+  currentQuestion = questions.length;
+
+  void saveQuizSubmission();
+  showResults();
+}
+
+function showResults() {
+
+  finalScore.textContent = score;
+  resultName.textContent = "Cheers, " + playerName + "!";
+  resultMessage.textContent = dateAnswerYes ? "Ice cream sounds good 🍦" : "Thanks for playing!";
+  extraMessage.textContent = dateAnswerYes ? "I’m calling dibs on the last bit of waffle cone." : "Nice meeting you. Enjoy the rest of your day!";
+  document.getElementById("replay-result").hidden = !dateAnswerYes;
+  document.querySelector(".score-circle").hidden = !dateAnswerYes;
+  showScreen(resultScreen);
+}
+
+function toInputDate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function setBookingDefaults() {
+  const now = new Date();
+  const tomorrow = new Date(now);
+
+  tomorrow.setDate(now.getDate() + 1);
+
+  dateInput.min = toInputDate(now);
+
+  if (!dateInput.value) {
+    dateInput.value = toInputDate(tomorrow);
+  }
+
+  if (!timeInput.value) {
+    timeInput.value = "18:00";
+  }
+}
+
+function openBookingModal() {
+  bookingError.textContent = "";
+  setBookingDefaults();
+
+  document.querySelector("main").inert = true;
+  dateModal.classList.add("show");
+  dateModal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+
+  setTimeout(() => {
+    dateInput.focus();
+  }, 150);
+}
+
+function hideBookingModal() {
+  document.querySelector("main").inert = false;
+  dateModal.classList.remove("show");
+  dateModal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+}
+
+function addMinutesToDateTime(dateValue, timeValue, minutesToAdd) {
+  const [year, month, day] = dateValue.split("-").map(Number);
+  const [hour, minute] = timeValue.split(":").map(Number);
+
+  const date = new Date(
+    Date.UTC(year, month - 1, day, hour, minute)
+  );
+
+  date.setUTCMinutes(date.getUTCMinutes() + minutesToAdd);
+
+  const newYear = date.getUTCFullYear();
+  const newMonth = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const newDay = String(date.getUTCDate()).padStart(2, "0");
+  const newHour = String(date.getUTCHours()).padStart(2, "0");
+  const newMinute = String(date.getUTCMinutes()).padStart(2, "0");
+
+  return {
+    date: `${newYear}-${newMonth}-${newDay}`,
+    time: `${newHour}:${newMinute}`
+  };
+}
+
+function makeCalendarDate(dateValue, timeValue) {
+  return `${dateValue.replaceAll("-", "")}T${timeValue.replace(":", "")}00`;
+}
+
+function buildGoogleCalendarUrl(dateValue, timeValue, note) {
+  const durationMinutes = 60;
+
+  const end = addMinutesToDateTime(
+    dateValue,
+    timeValue,
+    durationMinutes
+  );
+
+  const startTime = makeCalendarDate(dateValue, timeValue);
+  const endTime = makeCalendarDate(end.date, end.time);
+
+  const calendarUrl = new URL(
+    "https://calendar.google.com/calendar/render"
+  );
+
+  calendarUrl.searchParams.set("action", "TEMPLATE");
+
+  calendarUrl.searchParams.set(
+    "text",
+    "Date with Clarence 💘"
+  );
+
+  calendarUrl.searchParams.set(
+    "dates",
+    `${startTime}/${endTime}`
+  );
+
+  calendarUrl.searchParams.set(
+    "details",
+    `${playerName} accepted the date request through the Rizz Scanner™.\n\nDate idea: ${note || "TBC — organise something cute."}`
+  );
+
+  calendarUrl.searchParams.set(
+    "location",
+    "TBC — organise with Clarence"
+  );
+
+  calendarUrl.searchParams.set(
+    "ctz",
+    "Australia/Melbourne"
+  );
+
+  calendarUrl.searchParams.set(
+    "add",
+    YOUR_BOOKING_EMAIL
+  );
+
+  return calendarUrl.toString();
+}
+
+function confirmBooking(event) {
+  event.preventDefault();
+
+  const selectedDate = dateInput.value;
+  const selectedTime = timeInput.value;
+  const note = noteInput.value.trim();
+
+  if (!selectedDate || !selectedTime) {
+    bookingError.textContent =
+      "Pick both a date and time first 😭";
+    return;
+  }
+
+  const chosenDate = new Date(`${selectedDate}T${selectedTime}`);
+
+  if (chosenDate < new Date()) {
+    bookingError.textContent =
+      "That time has already passed. Pick a future one 😭";
+    return;
+  }
+
+  const calendarUrl = buildGoogleCalendarUrl(
+    selectedDate,
+    selectedTime,
+    note
+  );
+
+  bookingDetails = {
+    preferredDate: selectedDate,
+    preferredTime: selectedTime,
+    dateIdea: note
+  };
+
+  bookingConfirmed = true;
+
+  window.open(
+    calendarUrl,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+  hideBookingModal();
+  finishQuiz();
+}
+
+function skipBooking() {
+  bookingDetails = null;
+  hideBookingModal();
+  finishQuiz();
+}
+
+function restartQuiz() {
+
+  score = 0;
+  currentQuestion = 0;
+  playerName = "";
+  answers = [];
+  bookingDetails = null;
+
+  answerLocked = false;
+  quizFinished = false;
+  dateAnswerYes = false;
+  bookingConfirmed = false;
+  submissionSaved = false;
+  submissionPromise = null;
+
+  nameInput.value = "";
+  nameError.textContent = "";
+
+  dateInput.value = "";
+  timeInput.value = "";
+  noteInput.value = "";
+
+  progressFill.style.width = "12.5%";
+  setSaveStatus();
+
+  hideBookingModal();
+  showScreen(introScreen);
+
+  nameInput.focus();
+}
+
+startBtn.addEventListener("click", startQuiz);
+
+nameInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    startQuiz();
+  }
+});
+
+answerButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    answerQuestion(button.dataset.answer);
+  });
+});
+
+bookingForm.addEventListener("submit", confirmBooking);
+
+closeBookingBtn.addEventListener("click", skipBooking);
+skipBookingBtn.addEventListener("click", skipBooking);
+
+restartBtn.addEventListener("click", restartQuiz);
+
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Escape" &&
+    dateModal.classList.contains("show")
+  ) {
+    skipBooking();
+  }
+});
+const scene = document.querySelector(".scene");
+for (let i = 0; i < 38; i++) {
+  const item = document.createElement("i");
+  item.textContent = i % 3 === 0 ? "♡" : "♥";
+  const speed = 13 + (i * 7) % 16;
+  item.style.setProperty("--left", (i * 37 % 101) + "%");
+  item.style.setProperty("--top", (i * 57 % 101) + "vh");
+  item.style.setProperty("--duration", speed + "s");
+  item.style.setProperty("--delay", -(i * 31 % 101) / 101 * speed + "s");
+  item.style.setProperty("--red", ["#f32555","#fff9ed","#ed416b","#fffcf9"][i % 4]);
+  item.style.setProperty("--size", 16 + (i * 23 % 49) + "px");
+  scene.append(item);
+}
+const motion = document.getElementById("motion");
+motion.addEventListener("click", () => {
+  const paused = document.body.classList.toggle("paused");
+  motion.setAttribute("aria-pressed", String(paused));
+  motion.setAttribute("aria-label", paused ? "Resume animations" : "Pause animations");
+  motion.textContent = paused ? "▶" : "Ⅱ";
+});
+
+// All geometry is in a 720 x 800 stage. Seconds are relative to the reveal.
+function paintRose(c,time) {
+  const pi=Math.PI, sin=Math.sin,cos=Math.cos;
+  function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  const ease=(start,d)=>smooth((time-start)/d);
+  function fill(col){c.fillStyle=col;c.fill()}
+  function gradient(x,y,X,Y,...colors){
+    const g=c.createLinearGradient(x,y,X,Y);
+    colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g
+  }
+  function glow(x,y,r,col){
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,col);g.addColorStop(1,'rgba(98,0,35,0)');
+    c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)
+  }
+  function sparkle(x,y,r,a){
+    c.save();c.globalAlpha=a;c.translate(x,y);c.scale(r,r);
+    c.beginPath();c.moveTo(0,-1);
+    for(let i=0;i<4;i++){c.quadraticCurveTo(.04,-.05,1,0);c.rotate(pi/2)}
+    fill('#fff1ba');c.restore()
+  }
+  function heart(x,y,r,angle,a){
+    c.save();c.translate(x,y);c.rotate(angle);c.scale(r,r);c.globalAlpha=a;
+    c.beginPath();c.moveTo(0,1);c.bezierCurveTo(-2,-.4,-.7,-1.45,0,-.56);
+    c.bezierCurveTo(.7,-1.45,2,-.4,0,1);fill(gradient(0,-1,0,1,'#ffbcbd','#fa174e'));c.restore()
+  }
+  const grow=ease(0,1.35),open=ease(1.45,3.55);
+  glow(360,295,350,'rgba(241,23,71,'+(.28+.4*open)+')');
+  for(let i=0;i<65;i++){
+    let x=35+(i*193)%650,y=790-((i*73+time*(6+i%8))%770);
+    sparkle(x,y,1.2+i%5,.46+.4*sin(time*2+i*36))
+  }
+  for(let i=0;i<12;i++){
+    const t=(time*.096+i*.317)%1;
+    heart(360+(i%2?-1:1)*(244+52*sin(i*14+t*6)),750-690*t,5+i%5*2,.4*sin(i*13+time),sin(t*pi)*.6)
+  }
+  function leaf(x,y,side,t){
+    if(!t)return;
+    c.save();c.translate(x,y);c.scale(side*t,t);c.rotate(.6*(1-t)+.024*sin(time*1.6));
+    c.beginPath();c.moveTo(0,0);c.bezierCurveTo(45,-125,124,-77,183,-131);
+    c.bezierCurveTo(160,-11,99,9,0,0);
+    fill(gradient(74,-106,112,-13,'#acbf73','#43825b','#103f37','#082422'));
+    c.beginPath();c.moveTo(0,0);c.bezierCurveTo(55,-4,147,-81,183,-131);
+    c.bezierCurveTo(160,-11,99,9,0,0);fill(gradient(110,-105,133,-22,'#79a355','#145138','#0d302d'));
+    c.strokeStyle='#e5d89b80';c.lineWidth=1.6;
+    c.beginPath();c.moveTo(0,0);c.bezierCurveTo(55,-4,147,-81,183,-131);c.stroke();
+    c.restore()
+  }
+  c.save();c.translate(360,760);c.rotate(.013*sin(time*1.3));c.translate(-360,-760);
+  c.beginPath();c.moveTo(360,760);
+  for(let i=1;i<=90;i++){const v=grow*i/90;c.lineTo(360+21*sin(2*pi*v),760-v*447-40*ease(.42,1.25)*v)}
+  c.strokeStyle=gradient(0,760,0,340,'#56223400','#286046','#509360','#75a75b');c.lineWidth=10;c.lineCap='round';c.stroke();
+  leaf(381,646,-1,ease(.43,.86));leaf(349,572,1,ease(.78,.96));
+  c.translate(360+21*sin(2*pi*grow),760-grow*447);
+  const bud=.04+.96*ease(.42,1.25);
+  c.scale(bud,bud);
+  c.beginPath();c.moveTo(0,24);c.quadraticCurveTo(-20,-5,-65,-38);c.lineTo(-17,-21);c.lineTo(0,-46);c.lineTo(17,-21);c.lineTo(65,-38);c.quadraticCurveTo(23,-5,0,24);fill('#518357');
+  // The cup opens outward as each curled petal rolls back.
+  c.translate(0,-53);c.rotate(-.12+.03*sin(time*1.5));
+  const layers=[8,7,6,5,4,3,3];
+  layers.forEach((n,l)=>{
+    const t=ease(1.22+l*.37,1.65);
+    const r=[202,171,137,100,73,48,27][l];
+    const size=(.34+.66*t)*r;
+    const cy= -23*(1-t)-l*5;
+    const angles=Array.from({length:n},(_,j)=>j*2*pi/n+l*2.4+time*.009+.38*t);
+    angles.sort((a,b)=>sin(a)-sin(b));
+    for(const angle of angles){
+      const a=angle,front=sin(a),w=size*(.59+.29*l/6),h=size*(.62+.1*sin(7*a));
+      c.save();c.translate(0,cy);c.scale(1,.78+.08*t);
+      c.rotate(a+pi/2);
+      c.translate(0,-size*.51);
+      c.rotate(.24+.08*sin(3*a)+.2*(1-t));
+      c.beginPath();c.moveTo(-w*.3,h*.95);
+      c.bezierCurveTo(-w*.52,h*.42,-w*1.25,-h*.28,-w*.77,-h*.71);
+      c.bezierCurveTo(-w*.41,-h*1.06,-w*.16,-h*.73,w*.22,-h*.89);
+      c.bezierCurveTo(w*1.12,-h*1.28,w*1.17,-h*.15,w*.73,h*.28);
+      c.quadraticCurveTo(w*.26,h*.77,-w*.3,h*.95);
+      fill(gradient(0,-h,0,h*.65,'#ff98a1','#f62955','#c2083d','#790023','#41001a'));
+      c.beginPath();c.moveTo(-w*.77,-h*.71);
+      c.bezierCurveTo(-w*.41,-h*1.06,-w*.16,-h*.73,w*.22,-h*.89);
+      c.bezierCurveTo(w*.77,-h*1.12,w*.95,-h*.8,w*.99,-h*.49);
+      c.bezierCurveTo(w*.74,-h*.94,w*.23,-h*.52,-w*.16,-h*.71);
+      c.quadraticCurveTo(-w*.48,-h*.85,-w*.77,-h*.71);
+      fill(gradient(-w,0,w,0,'#c61745','#ff9da1','#ff5470','#ffb4b0'));
+      c.restore()
+    }
+  });
+  c.restore();
+  for(let i=0;i<25;i++){
+    const u=(time-3.2-i*.055)/2.7;
+    if(u<=0||u>=1)continue;
+    const a=i*2.4,r=72+u*(220+i%3*47);
+    heart(360+r*cos(a),260+r*sin(a)*.72-130*u+200*u*u,6+i%6*2,a+2*u,Math.sin(u*pi))
+  }
+  for(let i=0;i<7;i++)sparkle(360+cos(i*2.4)*227,252+sin(i*2.4)*187,8+i%3*5,open*(.55+.45*sin(time*3.3+i*8)));
+}
+
+const surprise = document.getElementById("surprise");
+const canvas = document.getElementById("bloom");
+const pen = canvas.getContext("2d");
+const caption = document.getElementById("for-you");
+const proceed = document.getElementById("continue");
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+let frameId, elapsed, lastTick, atResult;
+function drawBloom(now) {
+  if (!document.body.classList.contains("revealing")) return;
+  if (lastTick !== null) elapsed += Math.min((now-lastTick)/1000,.1);
+  lastTick = now;
+  if (reduced.matches) elapsed = 7;
+  pen.clearRect(0,0,720,800);
+  paintRose(pen,elapsed);
+  caption.style.opacity = Math.max(0,Math.min(1,(elapsed-3.5)/1.1));
+  if (!reduced.matches && !document.body.classList.contains("paused")) {
+    frameId = requestAnimationFrame(drawBloom);
+  }
+}
+function revealRose(result) {
+  if (result && (!quizFinished || !dateAnswerYes)) return;
+  atResult = result;
+  cancelAnimationFrame(frameId);
+  document.body.classList.add("revealing");
+  caption.textContent = result ? "This one’s for you, " + playerName + "." : "Just a little hello.";
+  proceed.textContent = result ? "Back to my result →" : "Start the quiz →";
+  elapsed = document.body.classList.contains("paused") ? 7 : 0;
+  lastTick = null;
+  drawBloom(performance.now());
+  window.scrollTo(0,0);
+}
+document.getElementById("again").onclick = () => revealRose(atResult);
+document.getElementById("replay-result").onclick = () => revealRose(true);
+proceed.onclick = () => {
+  cancelAnimationFrame(frameId);
+  document.body.classList.remove("revealing");
+  if (atResult) showResults();
+  else showScreen(introScreen);
+  window.scrollTo(0,0);
+};
+motion.addEventListener("click", () => {
+  cancelAnimationFrame(frameId);
+  lastTick = null;
+  if (!document.body.classList.contains("paused")) drawBloom(performance.now());
+});
+reduced.addEventListener?.("change",()=>{if(document.body.classList.contains("revealing"))revealRose(atResult)});
+document.getElementById("replay-intro").onclick = () => revealRose(false);
+revealRose(false);
+</script>
 </body>
 </html>
